@@ -9,29 +9,29 @@ Author: Johnfern
 ## Network Collection:
 ### From File:
 ````
-> .\Check-AzFwirewallRules.ps1 -FirewallJson -CollectionType Network -SourceAddress '10.35.6.42' -DestinationAddress '207.25.253.47' -Object .\testAzFwJSON.json
+> .\Check-AzFirewallRules.ps1 -FirewallJson -CollectionType Network -SourceAddress '10.35.6.42' -DestinationAddress '207.25.253.47' -Object .\testAzFwJSON.json
 ````
 ### From Get-AzFirewallObject:
 ````
 > $AzfwObj = Get-AzFirewall -Name 'Play-FW-1' -ResourceGroupName 'AzFw-Playground-1'
-> .\Check-AzFwirewallRules.ps1 -Firewall -CollectionType Network -SourceAddress '10.35.6.42' -DestinationAddress '207.25.253.47' -Object $AzfwObj
+> .\Check-AzFirewallRules.ps1 -Firewall -CollectionType Network -SourceAddress '10.35.6.42' -DestinationAddress '207.25.253.47' -Object $AzfwObj
 ````
 
 ## Application Collection: 
 ### From File:
 ````
-> .\Check-AzFwirewallRules.ps1 -FirewallJson -CollectionType Application -DestinationUrl 'johnfern.blob.core.windows.net' -Object .\testAzFwJSON.json
+> .\Check-AzFirewallRules.ps1 -FirewallJson -CollectionType Application -DestinationUrl 'johnfern.blob.core.windows.net' -Object .\testAzFwJSON.json
 ````
 ### From Get-AzFirewallObject:
 ````
 > $AzfwObj = Get-AzFirewall -Name 'Play-FW-1' -ResourceGroupName 'AzFw-Playground-1'
-> .\Check-AzFwirewallRules.ps1 -Firewall -CollectionType Application -DestinationUrl 'johnfern.blob.core.windows.net' -Object $AzfwObj
+> .\Check-AzFirewallRules.ps1 -Firewall -CollectionType Application -DestinationUrl 'johnfern.blob.core.windows.net' -Object $AzfwObj
 ````
 
 ## Example Outputs
 ### From Firewall Object:
 > PS> $Azfw = Get-AzFirewall -Name 'AzFw-RG' -ResourceGroupName 'AzFw-Name'
-> PS> .\Check-AzFwirewallRules.ps1 -Firewall -CollectionType Network -SourceAddress 10.10.10.5 -DestinationAddress 131.107.255.255 -Object $Azfw
+> PS> .\Check-AzFirewallRules.ps1 -Firewall -CollectionType Network -SourceAddress 10.10.10.5 -DestinationAddress 131.107.255.255 -Object $Azfw
 ```
 ############################################################
 Check-AzFirewallRules : Testing which rules match inputed paramets.
@@ -49,7 +49,7 @@ OUT-MSFTNCSI-055                          Any    10.0.0.0/8       131.107.0.0/16
 ############################################################
 ```
 ### From File:
-> PS> .\Check-AzFwirewallRules.ps1 -FirewallJson -CollectionType Application -DestinationUrl 'mystorage.blob.core.windows.net' -Object .\testAzFwJSON.json
+> PS> .\Check-AzFirewallRules.ps1 -FirewallJson -CollectionType Application -DestinationUrl 'mystorage.blob.core.windows.net' -Object .\testAzFwJSON.json
 ```
 ############################################################
 Check-AzFirewallRules : Testing which rules match inputed paramets.

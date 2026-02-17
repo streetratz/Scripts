@@ -127,7 +127,7 @@ function ensureIpCIDR {
         $IP
     }
     catch {
-        <#Do this if a terminating exception happens#>
+        Write-Debug ("ensureIpCIDR - IP: {0}, Error: {1}" -f $IP, $_.Exception.Message)
     }
 }
 
@@ -222,22 +222,22 @@ function isAddressInRange {
 function buildArray {
     PARAM ($inputArray)
     try {
-        $outputArray = @()
-        foreach($prt in $dstPort)
+        $outputArray = [System.Collections.Generic.List[int]]::new()
+        foreach($prt in $inputArray)
         {
             if($prt -match '-')
             {
                 $x = $prt.Split('-') | Sort-Object;
                 $i = [int32]$x[0]
                 $j = [Int32]$x[1]
-                while($i -ne $j)
+                while($i -le $j)
                 {
-                    $outputArray += $i
+                    $outputArray.Add($i)
                     $i++
                 }
             }
             else{
-                $outputArray += [int32]$prt
+                $outputArray.Add([int32]$prt)
             }
         }
         # Write-Debug ("Inside: $outputArray")
@@ -270,7 +270,7 @@ function checkWildcard
 function mainNetwork {
     PARAM($RuleSet)
     #$theSet = $RuleSet | ConvertFrom-Json
-    $responseBag = @()
+    $responseBag = [System.Collections.Generic.List[object]]::new()
     foreach($s in $RuleSet)
     {
         if($Firewall)
@@ -284,7 +284,7 @@ function mainNetwork {
                         action = $s.action.type
                         rules = $ruleCollection
                     }
-                $responseBag += $thisCollection
+                $responseBag.Add($thisCollection)
             }
         }
         elseif($FirewallJson) {
@@ -300,7 +300,7 @@ function mainNetwork {
                         action = $p.action.type
                         rules = $ruleCollection
                     }
-                $responseBag += $thisCollection
+                $responseBag.Add($thisCollection)
             }
         }
     }
@@ -325,7 +325,7 @@ function mainNetwork {
 # Match Network Rules Function
 function matchNetworkRules {
     PARAM($ruleBag)
-    $matchedRules = @()
+    $matchedRules = [System.Collections.Generic.List[object]]::new()
     #$ruleBag
 
     # Change for Wildcard
@@ -417,7 +417,7 @@ function matchNetworkRules {
 
         if($srcAddressTest -and $dstAddressTest -and $protocolTest -and $dstPortTest)
         {
-            $matchedRules += $rule
+            $matchedRules.Add($rule)
         }
     }
     # Return all Matched Rules
@@ -430,7 +430,7 @@ function matchNetworkRules {
 # Main Application Rules Collection Function
 function mainApplication{
     PARAM($RuleSet)
-    $responseBag = @()
+    $responseBag = [System.Collections.Generic.List[object]]::new()
     foreach($s in $RuleSet)
     {
         if($Firewall) {
@@ -443,7 +443,7 @@ function mainApplication{
                         action = $s.action.type
                         rules = $ruleCollection
                     }
-                $responseBag += $thisCollection
+                $responseBag.Add($thisCollection)
             }
 
         }
@@ -460,7 +460,7 @@ function mainApplication{
                         action = $p.action.type
                         rules = $ruleCollection
                     }
-                $responseBag += $thisCollection
+                $responseBag.Add($thisCollection)
             }
         }
     }
@@ -487,7 +487,7 @@ function mainApplication{
 # Match Application Rules Function
 function matchApplicationRules {
     PARAM($ruleBag)
-    $matchedRules = @()
+    $matchedRules = [System.Collections.Generic.List[object]]::new()
 
     # Change for Wildcard
     $SourceAddress = checkWildcard($SourceAddress)
@@ -600,7 +600,7 @@ function matchApplicationRules {
 
         if($srcAddressTest -and $protocolTest -and $dstPortTest -and $dstFqdnTest)
         {
-            $matchedRules += $rule
+            $matchedRules.Add($rule)
         }
     }
     # Return all Matched Rules

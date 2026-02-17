@@ -1,1 +1,21 @@
+# Local / sensitive files
 NoUpload/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# PowerShell
+*.psm1.bak
+
+# Editor / IDE
+.vscode/
+*.swp
+*~
+
+# Logs
+*.log
